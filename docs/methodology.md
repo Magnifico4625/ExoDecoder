@@ -27,4 +27,4 @@ To prevent accidental data leakage between preparation and evaluation:
 2. **Freeze-before-open gate:** Predictions and deterministic interpretations are hashed and written to `freeze.json` *before* the independent validator reads control brightness (`control-opened.json` / `opened.json`). Any tampering with frozen artifacts aborts evaluation.
 3. **Docker isolation (`--mode blind`):** Both `decoder` and `interpreter` run inside a read-only Linux container (`--network none`, non-root user `65532:65532`) mounting only `/allowed/input.json` (read-only) and `/out` (read-write). Positive and negative probes verify that host files and external network endpoints are unreachable during the blind step (`isolation.json`).
 
-For the full Russian engineering specification and design docs, see [ExoDecoder_CODEX.md](ExoDecoder_CODEX.md) and `openspec/changes/`.
+For the full Russian engineering specification and design docs, see [ExoDecoder_SPEC.md](ExoDecoder_SPEC.md) and `openspec/changes/`.

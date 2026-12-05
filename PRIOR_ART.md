@@ -1,13 +1,13 @@
 # Аудит существующих научных инструментов для ExoDecoder (`PRIOR_ART`)
 
 **Дата аудита:** 2 декабря 2026 года  
-**Целевая платформа ExoDecoder:** Windows, PowerShell, Python `>= 3.12` (проверено 3.12), `numpy==2.4.4`, `scipy==1.17.1`, `h5py==3.16.0`, `matplotlib==3.10.8`, расчёты на CPU без GPU и внешних API-ключей (`pyproject.toml`, `docs/ExoDecoder_CODEX.md`).
+**Целевая платформа ExoDecoder:** Windows, PowerShell, Python `>= 3.12` (проверено 3.12), `numpy==2.4.4`, `scipy==1.17.1`, `h5py==3.16.0`, `matplotlib==3.10.8`, расчёты на CPU без GPU и внешних API-ключей (`pyproject.toml`, `docs/ExoDecoder_SPEC.md`).
 
 ---
 
 ## 1. Контекст и точка отсчёта в ExoDecoder
 
-Анализ пяти сторонних репозиториев проведён относительно текущего состояния кодовой базы ExoDecoder и плана этапов `0A → 0B → Фаза 1` (`docs/ExoDecoder_CODEX.md`, `openspec/changes/earth-epic-0a/design.md`):
+Анализ пяти сторонних репозиториев проведён относительно текущего состояния кодовой базы ExoDecoder и плана этапов `0A → 0B → Фаза 1` (`docs/ExoDecoder_SPEC.md`, `openspec/changes/earth-epic-0a/design.md`):
 
 - **Что уже реализовано и уникально для ExoDecoder:**
   1. **Строгий загрузчик и экстрактор NASA DSCOVR/EPIC L1B V4** (`scripts/inspect_epic.py`, `scripts/exodecoder/epic_data.py`): проверка HDF5-метаданных (`granule_version=04`, `product_level=1B`, `calibration_file`, `geolocation_algorithm`), MD5 из NASA CMR и SHA-256, потоковый кэш с жёстким лимитом `2 ГиБ` (пик ~405 МиБ на 1 гранулу, удаление `.part`/временного файла сразу после коммита компактной записи) и перевод `counts/s` в безразмерную отражательную способность (`9.300e-6` для 680 нм, `1.435e-5` для 780 нм).
@@ -197,7 +197,7 @@ class ReconstructionAdapter(Protocol):
 | Транспорт | Где исполняется | Какие адаптеры подключает | Изоляция и требования |
 | :--- | :--- | :--- | :--- |
 | **Нативный Python-адаптер** | Основной `.venv` (Windows, Python 3.12, CPU; опционально extra `[ml]`) | `exodecoder_uniform`, `exodecoder_harmonic1`, `dysot_gp` (чистый NumPy/SciPy), `sou_nmf`, `exocartographer_gp` (MIT-порт на `astropy-healpix`), `theresa_eigen2d` (MIT-порт на Фазу 1), `neural_exocartography` (`torch` CPU, MIT) | Нулевые накладные расходы; подходит для всех 1D/2D алгоритмов без легаси-C++/Theano. |
-| **Контейнерный адаптер** | Docker (Linux, Python 3.9, `--network none`, read-only `/input`, writable `/output`) | `starry` (1.2.0, аналитические $Y_{lm}$ и затмения), при необходимости полный `ThERESA` | Решает несовместимость `starry`/`theano`/`healpy` с Windows Py 3.12 **и одновременно** реализует требование `--blind` изоляции из `docs/ExoDecoder_CODEX.md`. |
+| **Контейнерный адаптер** | Docker (Linux, Python 3.9, `--network none`, read-only `/input`, writable `/output`) | `starry` (1.2.0, аналитические $Y_{lm}$ и затмения), при необходимости полный `ThERESA` | Решает несовместимость `starry`/`theano`/`healpy` с Windows Py 3.12 **и одновременно** реализует требование `--blind` изоляции из `docs/ExoDecoder_SPEC.md`. |
 
 ---
 
@@ -207,7 +207,7 @@ class ReconstructionAdapter(Protocol):
 
 1. **Не ставить `healpy`, `starry`, `theano/pymc3`, `cupy` и `ThERESA` в основной `.venv`:** на Windows + Python 3.12 + NumPy 2.4 это гарантированная поломка сборки и конфликты ABI. Для 2D-сферы использовать нативный `astropy-healpix` (есть `win_amd64` wheel под Py 3.10+ abi3), а легаси-стеки при необходимости запускать только через Docker-адаптер.
 2. **Не копировать код из `HajimeKawahara/sot` и `neural_exocartography/libnoise`:** в `sot` нет лицензии, а `libnoise` лицензирован под LGPL v3.0. Нам нужны только формулы DySOT/SOU-NMF (реализуются в ~150–200 строк чистого NumPy/SciPy) и чекпоинты/модель PyTorch из MIT-части `neural_exocartography`.
-3. **Не переносить 3D-радиационный перенос (`TauREx 3`, `GGchem`) из `ThERESA` на старте Фазы 1:** по `docs/ExoDecoder_CODEX.md` цель Фазы 1 — 1D/2D яркостная температура `WASP-43 b` по JWST/MIRI; тяжёлый 3D RT без ограничений по вертикали лишь размывает бюджет ошибок.
+3. **Не переносить 3D-радиационный перенос (`TauREx 3`, `GGchem`) из `ThERESA` на старте Фазы 1:** по `docs/ExoDecoder_SPEC.md` цель Фазы 1 — 1D/2D яркостная температура `WASP-43 b` по JWST/MIRI; тяжёлый 3D RT без ограничений по вертикали лишь размывает бюджет ошибок.
 4. **Не заменять собственный загрузчик EPIC и слепой протокол:** ни один из пяти рассмотренных репозиториев не содержит валидации калибровки L1B V4, контроля целостности CMR/MD5/SHA-256 и защиты от утечки контрольных эпох (`freeze → verify_freeze → evaluate`).
 
 ### 6.2. Приоритизированная дорожная карта переиспользования

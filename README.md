@@ -95,8 +95,8 @@ See [docs/results.md](docs/results.md) for full tables and [results/README.md](r
 
 ## Roadmap (Not Yet Implemented in v0.1)
 
-- **Real exoplanet phase curves (Phase 1 — JWST/MIRI WASP-43 b):** thermal emission forward/inverse operator and validation against published JWST/MIRI observations (specified in [docs/ExoDecoder_CODEX.md](docs/ExoDecoder_CODEX.md), not yet implemented).
-- **Blender (`bpy`) scientific scene renderer:** deterministic 3D visualization export from scene contracts with explicit uncertainty layers (specified in [docs/ExoDecoder_CODEX.md](docs/ExoDecoder_CODEX.md), not yet implemented).
+- **Real exoplanet phase curves (Phase 1 — JWST/MIRI WASP-43 b):** thermal emission forward/inverse operator and validation against published JWST/MIRI observations (specified in [docs/ExoDecoder_SPEC.md](docs/ExoDecoder_SPEC.md), not yet implemented).
+- **Blender (`bpy`) scientific scene renderer:** deterministic 3D visualization export from scene contracts with explicit uncertainty layers (specified in [docs/ExoDecoder_SPEC.md](docs/ExoDecoder_SPEC.md), not yet implemented).
 
 ---
 

@@ -14,7 +14,7 @@ py -3.12 -m venv .venv
 
 ## Текущая фаза
 
-Требования к 0A находятся в [научном и техническом задании](docs/ExoDecoder_CODEX.md#подготовка-epic-для-первого-опыта). Текущее изменение — [earth-epic-0a](openspec/changes/earth-epic-0a/proposal.md). Команды подготовки ряда, оценки места и офлайн-прогона описаны в [запуске 0A](docs/earth-epic-0a.md). Зафиксированные измерения одной гранулы доступны в [разведке EPIC](docs/epic-reconnaissance.md).
+Требования к 0A находятся в [научном и техническом задании](docs/ExoDecoder_SPEC.md#подготовка-epic-для-первого-опыта). Текущее изменение — [earth-epic-0a](openspec/changes/earth-epic-0a/proposal.md). Команды подготовки ряда, оценки места и офлайн-прогона описаны в [запуске 0A](docs/earth-epic-0a.md). Зафиксированные измерения одной гранулы доступны в [разведке EPIC](docs/epic-reconnaissance.md).
 
 ## Доступ к эталону
 

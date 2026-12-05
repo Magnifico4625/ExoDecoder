@@ -18,6 +18,6 @@ ExoDecoder v0.1 is an early **Research Preview**. Keep the following constraints
    As demonstrated in `reflected-map-identifiability`, disk-integrated reflected-light curves are blind to North/South mirror symmetry at zero tilt and remain weakly constrained under small tilts (`D = 0.101–0.204`). Spatial claims require reporting compatible null-space witnesses rather than a single point-estimate map.
 
 5. **Scope not yet implemented in v0.1.**
-   - **Thermal phase-curve operator & JWST/MIRI WASP-43 b (Phase 1):** specified in [ExoDecoder_CODEX.md](ExoDecoder_CODEX.md), not yet implemented or validated.
-   - **Blender `bpy` scene renderer:** specified in [ExoDecoder_CODEX.md](ExoDecoder_CODEX.md), not yet implemented in code.
+   - **Thermal phase-curve operator & JWST/MIRI WASP-43 b (Phase 1):** specified in [ExoDecoder_SPEC.md](ExoDecoder_SPEC.md), not yet implemented or validated.
+   - **Blender `bpy` scene renderer:** specified in [ExoDecoder_SPEC.md](ExoDecoder_SPEC.md), not yet implemented in code.
    - **Blind Docker mode requires Linux container support:** offline runs without Docker must run in explicit `development` mode (no silent downgrade from `--mode blind`).
