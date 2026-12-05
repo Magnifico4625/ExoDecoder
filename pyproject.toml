@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exodecoder"
+version = "0.1.0"
+description = "Measure what a planet's disk-integrated light curve can and cannot reveal about surface brightness"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "magnifico" }]
+requires-python = ">=3.12"
+dependencies = ["numpy==2.4.4", "h5py==3.16.0", "scipy==1.17.1", "matplotlib==3.10.8", "pillow==13.0.0"]
+
+[project.optional-dependencies]
+test = ["pytest==9.0.2"]
+
+[project.scripts]
+exodecoder = "exodecoder.__main__:main"
+
+[tool.setuptools]
+package-dir = {"" = "scripts"}
+py-modules = ["inspect_epic"]
+packages = ["exodecoder"]
+
+[tool.setuptools.package-data]
+exodecoder = ["data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

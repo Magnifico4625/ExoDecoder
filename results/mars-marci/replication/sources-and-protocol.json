@@ -1,0 +1,245 @@
+{
+  "experiment": "mars-marci-sector-replication",
+  "band_nm": 653,
+  "geometry": {
+    "disk_min": 0.95,
+    "longitudes_east_deg": [
+      0,
+      15,
+      30,
+      45,
+      60,
+      75,
+      90,
+      105,
+      120,
+      135,
+      150,
+      165,
+      180,
+      195,
+      210,
+      225,
+      240,
+      255,
+      270,
+      285,
+      300,
+      315,
+      330,
+      345
+    ],
+    "observer_lat_deg": 0,
+    "phase_angle_deg": 0,
+    "sector_min": 0.9,
+    "sun_lat_deg": 0
+  },
+  "primary": "strictly smaller summed sector MSE on each of three new sols",
+  "required_wins": 3,
+  "protocol_sha256": "b597cd92a6dd8e7a96545c124a5a63291dc5afcefb0e694157b9155def935b2e",
+  "freeze_sha256": "d8fd260e28f813d4726a2cf2d0faf7420f07ad8db1a9fff4decf65866ea53832",
+  "original_freeze_sha256": "2dd563bff40697e54752de2de3fd9c0672746e1d5e990726177652c1befbf97e",
+  "original_forecast_sha256": "6ed53a383c3c182f720fdd19b90c50ffd34fb24c804ff86787c8b707d5083c6a",
+  "model_sha256": "8f6a48dd0f6ea4607ac25ef6a72e8372eef893c109b0f1cc1c03ea4a1bfc0d05",
+  "selection_sha256": "8b46583e84d3d54fe6db08f30128ddba5d569eca4b86b80d97bbc21ab9e7675b",
+  "code_sha256": {
+    "marci_replication.py": "6294f3c5fc138d900774a89c757f39a6e128aa311e97275de0e34fc7c88583d4",
+    "marci_replication_role.py": "ce62ee736107b34d54fd24a5bb4d3f7f213709d7224651a50926dc56bbbfcd64"
+  },
+  "original_orbits": {
+    "D04_day31_band0004": [
+      28948,
+      28949,
+      28950,
+      28951,
+      28952,
+      28953,
+      28954,
+      28955,
+      28956,
+      28957,
+      28958,
+      28959,
+      28960
+    ],
+    "D14_day33_band0004": [
+      32861,
+      32862,
+      32863,
+      32864,
+      32865,
+      32866,
+      32867,
+      32868,
+      32869,
+      32870,
+      32871,
+      32872,
+      32873
+    ],
+    "G04_day31_band0004": [
+      19951,
+      19952,
+      19953,
+      19954,
+      19955,
+      19956,
+      19957,
+      19958,
+      19959,
+      19960,
+      19961,
+      19962,
+      19963
+    ],
+    "G14_day25_band0004": [
+      23844,
+      23845,
+      23846,
+      23847,
+      23848,
+      23849,
+      23850,
+      23851,
+      23852,
+      23853,
+      23854,
+      23855,
+      23856
+    ]
+  },
+  "controls": [
+    {
+      "product": "F05_day18_band0004",
+      "mars_year": 32,
+      "solar_longitude_deg": 179.9,
+      "position": 26,
+      "lidvid": "urn:nasa:pds:mars_mro_marci_dailyglobalmosaics_wang_2023:f05:f05_day18_band0004::2.0",
+      "orbits": [
+        37762,
+        37763,
+        37764,
+        37765,
+        37766,
+        37767,
+        37768,
+        37769,
+        37770,
+        37771,
+        37772,
+        37773,
+        37774
+      ],
+      "min_coverage": {
+        "NE": 0.9772702342218889,
+        "NW": 0.9765922506647119,
+        "SE": 0.9721831487710635,
+        "SW": 0.9716457141283757,
+        "disk": 0.9864483286032177
+      },
+      "raster": {
+        "bytes": 6491268,
+        "sha256": "eb1f4ba10c181e8ec7b2b4b5298dc1359e9adcfc038508e3f953cddd248c7e4b",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_F05/data/band0004/F05_day18_band0004.tiff"
+      },
+      "label": {
+        "bytes": 11808,
+        "sha256": "d3bbf0e4103084996284e96bf422718ab496b688267c56fa740eafb0ebce5e26",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_F05/data/band0004/F05_day18_band0004.xml"
+      },
+      "source_list": {
+        "bytes": 546,
+        "sha256": "b84a18e8078e1676807efdfc86982bd66b2cd21a67ee51b0d96cc08eee192263",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_F05/index/band0004/F05_day18_band0004.list"
+      }
+    },
+    {
+      "product": "J15_day05_band0004",
+      "mars_year": 33,
+      "solar_longitude_deg": 359.9,
+      "position": 27,
+      "lidvid": "urn:nasa:pds:mars_mro_marci_dailyglobalmosaics_wang_2023:j15:j15_day05_band0004::2.0",
+      "orbits": [
+        50491,
+        50492,
+        50493,
+        50494,
+        50495,
+        50496,
+        50497,
+        50498,
+        50499,
+        50500,
+        50501,
+        50502,
+        50503
+      ],
+      "min_coverage": {
+        "NE": 0.9539302978712072,
+        "NW": 0.953606379686105,
+        "SE": 0.9560770066648933,
+        "SW": 0.9556546889136374,
+        "disk": 0.9785719221899302
+      },
+      "raster": {
+        "bytes": 6491268,
+        "sha256": "bd6821aff59688eff5a2db54e4cc1d980d34a21299a63869ff02e34444b630d8",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_J15/data/band0004/J15_day05_band0004.tiff"
+      },
+      "label": {
+        "bytes": 11808,
+        "sha256": "91852e129bb71985734f4fa32535b7264bb4b9bf36140eff38d0fc5cbbd89154",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_J15/data/band0004/J15_day05_band0004.xml"
+      },
+      "source_list": {
+        "bytes": 546,
+        "sha256": "4247d53f63eaa2e2394dabadc2411a655e8d786394388e193c8c50e9b6de5ee2",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_J15/index/band0004/J15_day05_band0004.list"
+      }
+    },
+    {
+      "product": "J05_day04_band0004",
+      "mars_year": 33,
+      "solar_longitude_deg": 179.8,
+      "position": 28,
+      "lidvid": "urn:nasa:pds:mars_mro_marci_dailyglobalmosaics_wang_2023:j05:j05_day04_band0004::2.0",
+      "orbits": [
+        46578,
+        46579,
+        46580,
+        46581,
+        46582,
+        46583,
+        46584,
+        46585,
+        46586,
+        46587,
+        46588,
+        46589,
+        46590
+      ],
+      "min_coverage": {
+        "NE": 0.9845786097602229,
+        "NW": 0.9864139608287579,
+        "SE": 0.9586890118673812,
+        "SW": 0.9566285648571838,
+        "disk": 0.9847293415364788
+      },
+      "raster": {
+        "bytes": 6491268,
+        "sha256": "67851708bb3638a769d70a132df75e36a23f94bc98c7b9a96c7d42c3a60ebf22",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_J05/data/band0004/J05_day04_band0004.tiff"
+      },
+      "label": {
+        "bytes": 11808,
+        "sha256": "a7b08ea7b26ce9bd05b6cfae7e44f2087815b406f18577b0a7ec995a3cca7552",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_J05/data/band0004/J05_day04_band0004.xml"
+      },
+      "source_list": {
+        "bytes": 546,
+        "sha256": "e03add2b638de71eab5b20b3ca601514178cc5027dbcc4f9885517c9172dd9df",
+        "url": "https://dwjtvz5c9xobz.cloudfront.net/mars_mro_marci_dailyglobalmosaics_wang_2023/data/data_J05/index/band0004/J05_day04_band0004.list"
+      }
+    }
+  ]
+}

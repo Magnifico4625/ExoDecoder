@@ -1,0 +1,7 @@
+schema: spec-driven
+
+context: |
+  Language: ru
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Локальный CLI работает на Python в Windows. Используем NumPy, h5py и pytest.
+  Для каждого физического требования указывай наблюдаемый результат и способ проверки.

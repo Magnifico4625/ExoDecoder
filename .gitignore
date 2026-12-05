@@ -1,0 +1,37 @@
+# Python environments and caches
+/.venv/
+/venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+*.egg-info/
+/build/
+/dist/
+
+# Local scientific archives, experiment runs, and private validation stores
+/data/
+/epic_1b_*.h5
+*.h5
+*.hdf5
+*.tiff
+*.tif
+*.npz
+*.sqlite
+*.sqlite3
+/.matplotlib/
+
+# Local demo outputs
+/exodecoder-demo/
+/demo-output/
+
+# Secrets, tokens, and Earthdata credentials
+.env
+.env.*
+*.dpapi
+_netrc
+.netrc
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
