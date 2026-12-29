@@ -1,6 +1,6 @@
-# Scientific & Technical Limitations (v0.1)
+# Scientific & Technical Limitations
 
-ExoDecoder v0.1 is an early **Research Preview**. Keep the following constraints in mind when interpreting results:
+ExoDecoder is research software. These constraints apply to the current experiments:
 
 1. **Quadrant brightness forecasting is not geographic mapping.**
    Fitting a 1st longitudinal harmonic to disk-integrated light curves and predicting quadrant averages tests whether low-order longitudinal asymmetry carries predictive power. It does **not** recover continents, craters, cloud fields, or 2D surface maps.
@@ -17,7 +17,11 @@ ExoDecoder v0.1 is an early **Research Preview**. Keep the following constraints
 4. **Fundamental geometric degeneracies.**
    As demonstrated in `reflected-map-identifiability`, disk-integrated reflected-light curves are blind to North/South mirror symmetry at zero tilt and remain weakly constrained under small tilts (`D = 0.101–0.204`). Spatial claims require reporting compatible null-space witnesses rather than a single point-estimate map.
 
-5. **Scope not yet implemented in v0.1.**
-   - **Thermal phase-curve operator & JWST/MIRI WASP-43 b (Phase 1):** specified in [ExoDecoder_SPEC.md](ExoDecoder_SPEC.md), not yet implemented or validated.
-   - **Blender `bpy` scene renderer:** specified in [ExoDecoder_SPEC.md](ExoDecoder_SPEC.md), not yet implemented in code.
-   - **Blind Docker mode requires Linux container support:** offline runs without Docker must run in explicit `development` mode (no silent downgrade from `--mode blind`).
+5. **WASP-43 b thermal and model results.**
+   - The broadband pilot fits one observed orbit and assumes latitude-independent brightness. Its comparison with Bell et al. uses the same orbit.
+   - None of the three tested MIRI bands passed ExoDecoder's temperature-calibration gate. Eight further bands remain untested and three long-wavelength bands were excluded. The main results use relative brightness and planet-to-star flux ratios in ppm.
+   - The published simulation ranking depends on the data reduction and systematic-error assumptions. Cloud-pair comparisons sharing a clear control are statistically dependent.
+
+6. **Blender V2.** The scientific view and published phase curves have explicit flux scales. The RGB atmosphere uses illustrative color, clouds and fine structure. The audited archive lacks the global fields needed to compare the RGB scene radiometrically with JWST/MIRI.
+
+7. **Blind isolation.** Docker blind mode requires Linux containers. Runs without the verified isolation profile use explicit `development` mode.

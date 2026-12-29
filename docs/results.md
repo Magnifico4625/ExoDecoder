@@ -1,4 +1,4 @@
-# Summary of Results (v0.1 Research Preview)
+# Research Results
 
 All numbers below come directly from the recorded experiment validator outputs (`metrics.json`, `scores.csv`, `report.md`, and `summary.json`). Derived MARCI tables and protocol hashes are shipped directly in [results/mars-marci/](../results/mars-marci/holdout/metrics.json) so readers can inspect every figure and table without downloading raw NASA mosaics.
 
@@ -78,3 +78,17 @@ Evaluated across 24 synthetic inputs (13 epochs each on an EPIC-like cadence):
 Shipped witness bundle for the mirror-pair figure: [mirror-pair-witness.json](../results/synthetic-identifiability/mirror-pair-witness.json).
 
 ![Synthetic Mirror Pair Identifiability](assets/synthetic-identifiability-pair.png)
+
+## 4. WASP-43 b · JWST/MIRI
+
+All WASP-43 b runs below used `development` mode. The [Bell et al. archive](https://doi.org/10.5281/zenodo.10525170) supplies the reduced observations and the published models.
+
+| Stage | Result |
+| --- | --- |
+| 5–10.5 μm broadband pilot | Eureka v1, 7,148 usable planetary integrations. Held-out weighted RMSE was 1,409.75 ppm for a uniform profile and 381.23 ppm for the selected second-order longitudinal profile. The fitted disk curve has 4,158.4 ppm peak-to-trough modulation, an eastward maximum of +8.34°, and 1,624.6 ppm at nightside conjunction. See the [fit metrics](../results/wasp43b/broadband-metrics.json). |
+| Multispectral reconstruction and robustness | Diagnostics quantify sensitivity to the observing reduction, early-ramp modeling and stellar baseline. See the [multispectral verification](../openspec/changes/wasp43b-multispectral-reconstruction/verification.md) and [robustness verification](../openspec/changes/wasp43b-spectral-robustness/verification.md). |
+| Photometric calibration | None of the three tested bands met the registered criteria for an absolute temperature result. The [channel table](../results/wasp43b/calibration-channels.csv) records coverage, bias diagnostics and the per-band decision. |
+| Published GCM comparison | RM-GCM #26 led Eureka v1 and TEATRO on the common mask, while THOR #31 led Eureka v2 and SPARTA. Eight matched cloudy configurations reduced nightside error relative to their clear controls. Some pairs share controls. The [verification report](../openspec/changes/wasp43b-gcm-model-comparison/verification.md) documents the mask and sensitivity checks. |
+| Blender V2 | A portable local scene contains a scientific view, two published model-curve views and four editable RGB atmosphere variants. Six 4K views were rendered and replay-checked in the original environment. See the [V2 verification](../openspec/changes/wasp43b-blender-physical-v2/verification.md). |
+
+The disk-curve peak and the fitted longitudinal profile peak are different observables. The broadband pilot assumes a latitude-independent profile. The calibration and Blender limits are described in [Scientific & Technical Limitations](limitations.md).

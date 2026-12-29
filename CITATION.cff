@@ -2,7 +2,8 @@ cff-version: 1.2.0
 title: "ExoDecoder"
 message: "If you use this software, please cite it using the metadata from this file."
 type: software
-version: "0.1.0"
+version: "0.2.0.dev0"
 license: MIT
+repository-code: "https://github.com/Magnifico4625/ExoDecoder"
 authors:
   - alias: "magnifico"
