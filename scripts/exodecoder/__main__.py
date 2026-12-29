@@ -11,7 +11,7 @@ from .artifacts import read_json, write_json
 
 
 def main(argv=None):
-    from . import marci_equinox, marci_holdout, marci_replication, marci_survey
+    from . import marci_equinox, marci_holdout, marci_replication, marci_survey, reflected_ladder, scene_render
 
     parser = argparse.ArgumentParser(description="ExoDecoder scientific CLI")
     parser.add_argument("--work", type=Path, default=Path("data/earth-epic-0a"))
@@ -26,9 +26,41 @@ def main(argv=None):
             stage.add_argument("--max-transfer-bytes", type=int, default=0)
     run = stages.add_parser("run")
     run.add_argument("--output", type=Path, required=True)
+    scene_render.add_arguments(stages.add_parser("render", help="Render the scientific comparison with Blender"))
+    thermal = stages.add_parser("thermal-validation", help="Validate the equatorial thermal emission operator")
+    thermal.add_argument("--output", type=Path)
+    wasp = stages.add_parser("wasp43b", help="Reconstruct WASP-43 b from the verified local Bell archive")
+    wasp.add_argument("--archive", type=Path)
+    wasp.add_argument("--output", type=Path)
+    spectral = stages.add_parser("wasp43b-multispectral", help="Run the local WASP-43 b spectral reconstruction")
+    spectral.add_argument("--archive", type=Path)
+    spectral.add_argument("--output", type=Path)
+    robustness = stages.add_parser("wasp43b-spectral-robustness", help="Diagnose the local WASP-43 b spectral fits")
+    robustness.add_argument("--archive", type=Path)
+    robustness.add_argument("--output", type=Path)
+    robustness.add_argument("--workers", type=int, default=4)
+    calibration = stages.add_parser("wasp43b-photometric-calibration-validation", help="Validate MIRI photometry offline")
+    calibration.add_argument("calibration_action", choices=("pilot", "run", "replay"))
+    calibration.add_argument("--archive", type=Path)
+    calibration.add_argument("--output", type=Path)
+    calibration.add_argument("--freeze", type=Path)
+    calibration.add_argument("--workers", type=int, default=4)
+    gcm = stages.add_parser("wasp43b-gcm-model-comparison", help="Compare published atmospheric simulations with MIRI offline")
+    gcm.add_argument("--archive", type=Path)
+    gcm.add_argument("--output", type=Path)
+    physical = stages.add_parser("wasp43b-blender-physical-v2", help="Build and verify the WASP-43 b V2 Blender release")
+    physical.add_argument("physical_action", choices=("preview", "final", "replay"))
+    physical.add_argument("--output", type=Path)
+    physical.add_argument("--blender", type=Path)
+    physical.add_argument("--backend", choices=("OPTIX", "CUDA", "CPU"), default="OPTIX")
+    physical.add_argument("--scratch", type=Path, help="Parent for the empty detached replay directories")
     replication.add_arguments(stages.add_parser("replication"))
     demo.add_arguments(stages.add_parser("demo", help="Run the offline synthetic identifiability demo"))
     reflected_experiment.add_arguments(stages.add_parser("reflected"))
+    reflected_ladder.add_arguments(stages.add_parser("reflected-ladder", help="Run the blind reflected resolution ladder"))
+    sensitivity = stages.add_parser("reflected-sensitivity", help="Measure the open 4x4 contrast sensitivity")
+    sensitivity.add_argument("sensitivity_action", choices=("noiseless", "run", "replay"))
+    sensitivity.add_argument("--output", type=Path)
     resolved_modulation.add_arguments(stages.add_parser("resolved"))
     sector_forward.add_arguments(stages.add_parser("sector-forward"))
     holdout_experiment.add_arguments(stages.add_parser("sector-holdout"))
@@ -43,6 +75,63 @@ def main(argv=None):
     options = parser.parse_args(argv)
     work = options.work.resolve()
     try:
+        if options.stage == "render":
+            print(json.dumps(scene_render.execute(options), indent=2))
+            return 0
+        if options.stage == "thermal-validation":
+            from .thermal_validation import ROOT, run as validate_thermal
+
+            result = validate_thermal((options.output or ROOT).resolve())
+            print(json.dumps({"accepted": result["accepted"], "noise_trials": result["noise_trials"]}, indent=2))
+            return 0 if result["accepted"] else 1
+        if options.stage == "wasp43b":
+            from .wasp43b import run as reconstruct
+            from .wasp43b_data import ARCHIVE, ROOT
+
+            result = reconstruct((options.archive or ARCHIVE).resolve(), (options.output or ROOT).resolve())
+            print(json.dumps({key: result[key] for key in ("selected_order", "estimates", "forward_check")}, indent=2))
+            return 0
+        if options.stage == "wasp43b-multispectral":
+            from .wasp43b_multispectral import run as reconstruct_spectra
+            from .wasp43b_data import ARCHIVE
+            from .wasp43b_spectral_data import ROOT
+
+            print(json.dumps(reconstruct_spectra(options.archive or ARCHIVE, options.output or ROOT), indent=2))
+            return 0
+        if options.stage == "wasp43b-spectral-robustness":
+            from .wasp43b_data import ARCHIVE
+            from .wasp43b_spectral_robustness import ROOT, run as test_robustness
+
+            print(json.dumps(test_robustness(options.archive or ARCHIVE, options.output or ROOT, options.workers),
+                             indent=2))
+            return 0
+        if options.stage == "wasp43b-photometric-calibration-validation":
+            from .wasp43b_data import ARCHIVE
+            from .wasp43b_photometric_validation import ROOT, run as validate_photometry, run_pilot
+
+            source = options.archive or ARCHIVE
+            target = options.output or ROOT
+            if options.workers < 1:
+                parser.error("--workers must be positive")
+            if options.calibration_action == "replay" and (options.output is None or options.freeze is None):
+                parser.error("replay requires --output and --freeze")
+            if options.calibration_action == "pilot":
+                result = run_pilot(source, target, options.workers)
+            else:
+                result = validate_photometry(source, target, options.workers, options.freeze)
+            print(json.dumps(result, indent=2))
+            return 0
+        if options.stage == "wasp43b-gcm-model-comparison":
+            from .wasp43b_data import ARCHIVE
+            from .wasp43b_gcm_comparison import ROOT, run as compare_gcm
+
+            print(json.dumps(compare_gcm(options.archive or ARCHIVE, options.output or ROOT), indent=2))
+            return 0
+        if options.stage == "wasp43b-blender-physical-v2":
+            from .wasp43b_physical_v2 import ROOT, perform
+
+            perform(options.physical_action, options.output or ROOT, options.blender, options.backend, options.scratch)
+            return 0
         if options.stage == "replication":
             replication.execute(options)
             return 0
@@ -51,6 +140,23 @@ def main(argv=None):
             return 0
         if options.stage == "reflected":
             reflected_experiment.execute(options)
+            return 0
+        if options.stage == "reflected-ladder":
+            if options.ladder_action == "evaluate":
+                from . import ladder_plot
+                from .marci_archive import exclusive_operation
+
+                root = options.root.resolve()
+                with exclusive_operation(root):
+                    result = ladder_plot.evaluate(root, options.output)
+            else:
+                result = reflected_ladder.execute(options)
+            print(json.dumps(result, indent=2))
+            return 0
+        if options.stage == "reflected-sensitivity":
+            from . import reflected_sensitivity
+
+            print(json.dumps(reflected_sensitivity.execute(options), indent=2))
             return 0
         if options.stage == "resolved":
             resolved_modulation.execute(options)

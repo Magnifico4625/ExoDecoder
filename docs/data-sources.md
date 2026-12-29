@@ -4,7 +4,7 @@
 
 - **Offline after `pip install .` (no NASA archives or tokens required):**
   - Running the synthetic Quickstart demo: `exodecoder demo --output exodecoder-demo`
-  - Running the full unit & integration test suite (`84` tests): `pytest`
+  - Running the portable test suite after `pip install ".[test]"`: `python -m pytest`. Two MARCI integration checks use local inputs when available.
   - Rebuilding the three scientific figures in `docs/assets/` from the shipped derived tables under [results/](../results/README.md): `python scripts/build_release_assets.py`
   *(Note: installing Python dependencies via `pip install .` itself requires PyPI/network access unless wheels are already cached locally.)*
 - **Requires external NASA downloads (not shipped in Git):**
@@ -39,6 +39,12 @@
 - **Access & Terms:**
   - NASA Planetary Data System (PDS4) open archival data; cite the MRO MARCI team / Wang (2023) PDS4 bundle LIDVIDs and acknowledge NASA PDS. The MIT code license does not apply to PDS4 data or metadata.
   - Note: published mosaics encode normalized relative brightness (`M ≈ 3 DN / 255`); absolute $I/F$ conversion fields are absent from the PDS labels.
+
+### WASP-43 b · JWST/MIRI
+
+Use the Bell et al. [Zenodo data and model archive](https://doi.org/10.5281/zenodo.10525170) and [accompanying paper](https://doi.org/10.1038/s41550-024-02230-x). Place `WASP43b_MIRI_Data.zip` at `data/wasp43b-jwst-reconstruction/input/WASP43b_MIRI_Data.zip`. ExoDecoder verifies the 11,533,870-byte archive against MD5 `d14c633b7cdc15a9c990a92cc4fc9b86` and records its SHA-256. Cite the archive and paper when using their results.
+
+Reduced observations, author fits, retrieval products and published atmospheric simulations have different roles. The main GCM comparison scores the archived broadband model curves against reduced observations on a common event mask. The source ZIP remains with its original distributor.
 
 ## 3. Reproducing Scientific Runs From Raw Spacecraft Archives
 
@@ -91,3 +97,33 @@ For the 3-window EPIC replication (`2026-02-01`, `2026-06-01`, `2026-09-01`) and
 Expected artifacts:
 - Holdout: `data/mars-marci-sector-holdout/result/{report.md,metrics.json,scores.csv,phases.csv}` + `isolation.json`, `freeze.json`
 - Replication: `data/mars-marci-sector-replication/result/{report.md,metrics.json,scores.csv,phases.csv}` + `isolation.json`, `freeze.json`
+
+### WASP-43 b thermal and atmospheric studies
+
+With the MIRI archive in place, start from the repository root in PowerShell after [installing ExoDecoder](../README.md#quickstart). The first two commands run without Blender.
+
+```powershell
+$exo = '.\.venv\Scripts\exodecoder.exe'
+$env:MPLBACKEND = 'Agg'
+$env:OPENBLAS_NUM_THREADS = '1'
+& $exo thermal-validation
+& $exo wasp43b
+```
+
+The broadband package writes `metrics.json`, `report.md`, `freeze.json` and `planet_scene.json` under `data/wasp43b-jwst-reconstruction/`.
+
+The original working tree also contains frozen Blender and experiment packages with SHA-256 receipts. The commands below document their order and use the default paths to locate those receipts. Replaying the historical chain requires those local packages, including the original broadband `replay.json` and matching Blender assets. Git ships selected inspection records. A fresh broadband run does not create that historical receipt. Set `$blender` to the executable from the recorded environment.
+
+```powershell
+& $exo render --preset wasp43b --input data/wasp43b-jwst-reconstruction/planet_scene.json `
+  --output data/wasp43b-jwst-reconstruction --blender $blender
+& $exo render --preset wasp43b-atmosphere --input data/wasp43b-jwst-reconstruction/planet_scene.json `
+  --output data/wasp43b-atmospheric-visualization --blender $blender
+& $exo wasp43b-multispectral
+& $exo wasp43b-spectral-robustness --workers 4
+& $exo wasp43b-photometric-calibration-validation pilot --workers 4
+& $exo wasp43b-photometric-calibration-validation run --workers 4
+& $exo wasp43b-gcm-model-comparison
+```
+
+The full calibration series took about an hour in the recorded four-worker run. The later stages check hashes of previous packages before using them. For V2, see the [Blender commands and visual review](wasp43b-blender-physical-v2.md).

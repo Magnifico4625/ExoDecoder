@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "exodecoder"
-version = "0.1.0"
-description = "Measure what a planet's disk-integrated light curve can and cannot reveal about surface brightness"
+version = "0.2.0.dev0"
+description = "Test what disk-integrated planetary light curves reveal about reflected and thermal brightness"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -18,6 +18,10 @@ test = ["pytest==9.0.2"]
 
 [project.scripts]
 exodecoder = "exodecoder.__main__:main"
+
+[project.urls]
+Repository = "https://github.com/Magnifico4625/ExoDecoder"
+Issues = "https://github.com/Magnifico4625/ExoDecoder/issues"
 
 [tool.setuptools]
 package-dir = {"" = "scripts"}
